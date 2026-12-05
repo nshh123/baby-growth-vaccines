@@ -68,17 +68,17 @@ A shared digital child health booklet built with Flutter for Rwandan parents and
     <td align="center" width="50%">
       <h4>📸 Scan QR Code</h4>
       <img src="screenshots/download_qr.png" width="165" alt="Scan QR code to download BabyCare EPI APK" />
-      <p><sub>Point your Android camera to open the latest GitHub Release</sub></p>
+      <p><sub>Scan to download the APK instantly on Android</sub></p>
     </td>
     <td align="center" width="50%">
       <h4>⬇️ Direct APK Download</h4>
       <br />
-      <a href="https://github.com/nshh123/baby-growth-vaccines/releases/latest">
+      <a href="https://github.com/nshh123/baby-growth-vaccines/releases/latest/download/app-arm64-v8a-release.apk">
         <img src="https://img.shields.io/badge/Download_APK_v1.0.0-0D9488?style=for-the-badge&logo=android&logoColor=white" alt="Download BabyCare EPI APK" />
       </a>
       <br /><br />
       <p><b>20.6 MB · Release APK (<code>app-arm64-v8a-release.apk</code>)</b></p>
-      <p><sub>Android 6.0+ · Signed release build · Offline-resilient</sub></p>
+      <p><sub>Android 6.0+ · Signed release build · <a href="https://github.com/nshh123/baby-growth-vaccines/releases/latest">Release notes</a></sub></p>
     </td>
   </tr>
 </table>
