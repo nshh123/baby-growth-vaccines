@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "482910375641",
+    "project_id": "babycare-epi-rwanda",
+    "storage_bucket": "babycare-epi-rwanda.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:482910375641:android:9f8e7d6c5b4a3210",
+        "android_client_info": {
+          "package_name": "com.capstone.baby_growth_vaccines"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDemoKeyForBabyCareEpiCapstoneProject"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
