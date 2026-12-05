@@ -1,98 +1,287 @@
-![BabyCare EPI Poster](poster.png)
+<p align="center">
+  <img src="poster.png" alt="BabyCare EPI Poster" width="100%" />
+</p>
 
-# BabyCare EPI
+# BabyCare EPI — Baby Growth & Vaccines Tracker
 
-A shared digital child health booklet for Rwandan parents and caregivers to track their baby's EPI vaccine schedule, WHO growth curves, and developmental milestones live across phones.
+A shared digital child health booklet built with Flutter for Rwandan parents and caregivers to track the national EPI vaccine schedule, WHO percentile growth curves, and developmental milestones live across devices.
 
-[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white)](https://dart.dev)
-[![Firebase](https://img.shields.io/badge/Backend-Firebase_Auth_%26_Firestore-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com)
-[![State Management](https://img.shields.io/badge/State-Provider-0D9488)](https://pub.dev/packages/provider)
-[![Figma](https://img.shields.io/badge/Design-Figma_Prototype-F24E1E?logo=figma&logoColor=white)](https://www.figma.com/design/tejPGJ2CQIf2SaBf31xX0y)
+> Smart. Offline-Resilient. Co-Parent Synced. Built with Flutter, Firebase Auth, Cloud Firestore & Provider.
 
-[**Demo**](#demo) · [**Download**](#download) · [**Features**](#features) · [**Screenshots**](#screenshots) · [**How It's Built**](#how-its-built) · [**Run It Yourself**](#run-it-yourself) · [**Author**](#author)
+<p align="center">
+  <a href="https://flutter.dev"><img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white" /></a>
+  <a href="https://dart.dev"><img alt="Dart" src="https://img.shields.io/badge/Dart-3.x-0175C2?style=for-the-badge&logo=dart&logoColor=white" /></a>
+  <a href="https://pub.dev/packages/provider"><img alt="Provider" src="https://img.shields.io/badge/Provider-6.x-0D9488?style=for-the-badge" /></a>
+  <a href="https://firebase.google.com/"><img alt="Firebase" src="https://img.shields.io/badge/Firebase-Auth_%26_Firestore-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" /></a>
+  <a href="https://pub.dev/packages/fl_chart"><img alt="FL Chart" src="https://img.shields.io/badge/FL_Chart-WHO_Curves-10B981?style=for-the-badge" /></a>
+  <a href="https://www.figma.com/design/tejPGJ2CQIf2SaBf31xX0y"><img alt="Figma" src="https://img.shields.io/badge/Figma-Design-F24E1E?style=for-the-badge&logo=figma&logoColor=white" /></a>
+</p>
+
+<p align="center">
+  <a href="#-demo-video">Demo</a> ·
+  <a href="#-download-for-android">Download</a> ·
+  <a href="#-features">Features</a> ·
+  <a href="#-screenshots">Screenshots</a> ·
+  <a href="#-how-its-built">How It's Built</a> ·
+  <a href="#-run-it-yourself">Run It Yourself</a> ·
+  <a href="#-author">Author</a>
+</p>
 
 ---
 
-## Demo
+<div align="center">
 
-[![Watch the demo](screenshots/home.png)](https://www.youtube.com/watch?v=VIDEO_ID)
+## 🎬 Demo Video
 
-> 🎬 *Click the preview above to watch the full 2–4 minute walkthrough (Sign In & Registration → Rwandan EPI Vaccine Logging → WHO Percentile Growth Curves → Printable MoH Clinic PDF → Live Co-Parent Cloud Sync).*
+[![Watch BabyCare EPI Demo Video](https://img.youtube.com/vi/8q0Rn7LsYMA/sddefault.jpg)](https://www.youtube.com/watch?v=8q0Rn7LsYMA)
 
-## Download
+<br />
 
-| Direct Download Link | Scan to Download on Phone |
-|:---:|:---:|
-| [📱 **Download Latest APK (`v1.0.0`)**](https://github.com/nshh123/baby-growth-vaccines/releases/latest)<br>*(Android `arm64-v8a` Release APK)* | <img src="screenshots/download_qr.png" width="160" alt="Scan QR code to download BabyCare EPI APK" /> |
+<a href="https://youtu.be/8q0Rn7LsYMA">
+  <img src="https://img.shields.io/badge/▶%20Watch%20Demo%20on%20YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white&labelColor=CC0000" alt="Watch Demo on YouTube" />
+</a>
 
-## Features
+<p><em>2:26 walkthrough: Firebase Sign In → Dashboard → Rwandan EPI Vaccines → WHO Growth Curves → Milestones & Clinic PDF → Co-Parent Sync.</em></p>
 
-- **Accounts & Co-Parent Sync**
-  - Sign up and log in with **Firebase Authentication**
-  - Share a baby's profile between two parents using a unique family sync code (`BABY-9824`), protected by **Cloud Firestore** security rules (`firestore.rules`)
-- **Rwandan EPI Vaccine Schedule**
-  - Automatically computes target dates from birth date across **At Birth, 6 Weeks, 10 Weeks, 14 Weeks, 9 Months, and 15 Months**
-  - Live status badges (`Done`, `Due Soon`, `Overdue`, `Pending`), quick status filter chips, clinic/lot recording, and custom vaccine support
-- **WHO Percentile Growth Curves**
-  - Log weight (`kg`) and height (`cm`) checkups with undo-safe deletion
-  - Visualizes your child's growth trajectory against **WHO Standard curves** (`P3`, `P50 Median`, and `P97`)
-- **Milestones, Photos & Clinic PDF**
-  - Upload baby profile photos via **Cloudinary** (camera or gallery)
-  - Track age-grouped developmental milestones (`2m`, `4m`, `6m`, `9m`) and export an official printable **Rwanda MoH EPI Clinic Summary PDF**
+</div>
 
-## Screenshots
+---
 
-| Dashboard | Login | EPI Vaccines |
-|:---:|:---:|:---:|
-| ![Dashboard](screenshots/home.png) | ![Login](screenshots/login.png) | ![EPI Vaccines](screenshots/vaccines.png) |
+<div align="center">
 
-| WHO Growth Curves | Milestones | Co-Parent Sync |
-|:---:|:---:|:---:|
-| ![WHO Growth Curves](screenshots/growth.png) | ![Milestones](screenshots/milestones.png) | ![Co-Parent Sync](screenshots/sharing.png) |
+## 📱 Download for Android
 
-| Printable Clinic Summary PDF |
-|:---:|
-| <img src="screenshots/clinic_pdf.png" width="260" alt="Clinic Summary PDF" /> |
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <h4>📸 Scan QR Code</h4>
+      <img src="screenshots/download_qr.png" width="165" alt="Scan QR code to download BabyCare EPI APK" />
+      <p><sub>Point your Android camera to open the latest GitHub Release</sub></p>
+    </td>
+    <td align="center" width="50%">
+      <h4>⬇️ Direct APK Download</h4>
+      <br />
+      <a href="https://github.com/nshh123/baby-growth-vaccines/releases/latest">
+        <img src="https://img.shields.io/badge/Download_APK_v1.0.0-0D9488?style=for-the-badge&logo=android&logoColor=white" alt="Download BabyCare EPI APK" />
+      </a>
+      <br /><br />
+      <p><b>20.6 MB · Release APK (<code>app-arm64-v8a-release.apk</code>)</b></p>
+      <p><sub>Android 6.0+ · Signed release build · Offline-resilient</sub></p>
+    </td>
+  </tr>
+</table>
 
-## How It's Built
+</div>
 
-- **Frontend:** Flutter (Material 3) & Dart
-- **State Management:** `provider` (`ChangeNotifier` single source of truth with computed getters)
-- **Backend & Security:** Firebase Authentication, Cloud Firestore (`children/{childId}` + subcollections), and `firestore.rules`
-- **Media, Charts & Export:** Cloudinary HTTP multipart uploads (`http` + `image_picker`), `fl_chart`, and `pdf` / `printing`
-- **Design Prototype:** [Figma Mobile Screens](https://www.figma.com/design/tejPGJ2CQIf2SaBf31xX0y) · [FigJam Architecture & User Flow](https://www.figma.com/board/QlZ2xsOIZI4xsG9gx2mvzV)
+---
 
-### Folder Structure (4-Layer Architecture)
-```text
-lib/
-├── main.dart                     # Firebase initialization & root MaterialApp
-├── core/                         # Theme palette, Rwanda EPI & WHO constants, PDF builder
-├── models/                       # Immutable domain models (ChildProfile, VaccineDose, GrowthRecord, ...)
-├── repositories/                 # Backend talkers (AuthRepository, BabyRepository, PhotoRepository)
-├── state/                        # Reactive Provider brain (BabyState)
-└── screens/                      # UI screens (AuthGate, LoginScreen, HomeShell, Dashboard, ...)
+## ✨ Features
+
+- **Firebase Authentication & Sessions**: Secure email/password Sign In and Registration with persistent caregiver sessions (`sam@gmail.com` & `keza@gmail.com` co-parent demo family included).
+- **Dynamic Rwandan EPI Schedule**: Automatically computes target dates from your child's birth date across **At Birth, 6 Weeks, 10 Weeks, 14 Weeks, 9 Months, and 15 Months** with live `Done`, `Due Soon`, `Overdue`, and `Pending` badges.
+- **Custom Doses & Clinic Logging**: Record clinic name, vaccine lot/batch number, administration date, and clinical notes—or add supplemental custom vaccines.
+- **WHO Percentile Growth Curves**: Interactive weight (`kg`) and height (`cm`) checkup charts plotted live against **WHO P3, P50 Median, and P97** reference curves (`fl_chart`), with delta gain metrics and undoable delete.
+- **Co-Parent Cloud Sync (`BABY-9824`)**: Link a second parent or pediatrician via unique family Share Code or invite dialog, secured by `firestore.rules`.
+- **Cloudinary Baby Photo Upload**: Attach and sync a baby profile photo from camera or gallery via HTTP multipart uploads.
+- **Developmental Milestones & Clinic Summary PDF**: Track age-grouped milestones (`2m`, `4m`, `6m`, `9m`) and export an official printable **Republic of Rwanda MoH EPI Clinic Summary PDF**.
+
+---
+
+## 📸 Screenshots
+
+<div align="center">
+
+### 🩺 Core Health & Immunization Tracking
+
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <b>🏠 Dashboard</b><br /><br />
+      <img src="screenshots/home.png" width="190" alt="Dashboard Home Screen" /><br />
+      <sub>Child summary, upcoming dose alert & quick stats</sub>
+    </td>
+    <td align="center" width="25%">
+      <b>💉 EPI Vaccines</b><br /><br />
+      <img src="screenshots/vaccines.png" width="190" alt="Rwanda EPI Vaccine Schedule" /><br />
+      <sub>Filterable EPI doses with dynamic status badges</sub>
+    </td>
+    <td align="center" width="25%">
+      <b>📈 WHO Growth Curves</b><br /><br />
+      <img src="screenshots/growth.png" width="190" alt="WHO Percentile Growth Curves" /><br />
+      <sub>Weight/height plotted on P3–P50–P97 curves</sub>
+    </td>
+    <td align="center" width="25%">
+      <b>⭐ Milestones</b><br /><br />
+      <img src="screenshots/milestones.png" width="190" alt="Developmental Milestones Screen" /><br />
+      <sub>Age-based progress tracker & PDF shortcut</sub>
+    </td>
+  </tr>
+</table>
+
+### 🔐 Auth, Co-Parent Sync & Clinic Export
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <b>🔐 Firebase Auth</b><br /><br />
+      <img src="screenshots/login.png" width="205" alt="Firebase Auth Login Screen" /><br />
+      <sub>Validated Sign In & caregiver registration</sub>
+    </td>
+    <td align="center" width="33%">
+      <b>👨‍👩‍👦 Co-Parent Sharing</b><br /><br />
+      <img src="screenshots/sharing.png" width="205" alt="Co-Parent Family Sync Screen" /><br />
+      <sub>Family sync code & caregiver role access</sub>
+    </td>
+    <td align="center" width="33%">
+      <b>📄 Clinic Summary PDF</b><br /><br />
+      <img src="screenshots/clinic_pdf.png" width="205" alt="Printable MoH Clinic Summary PDF" /><br />
+      <sub>Official printable MoH immunization report</sub>
+    </td>
+  </tr>
+</table>
+
+</div>
+
+---
+
+## 🧩 How It's Built
+
+BabyCare EPI uses a clean **4-layer reactive architecture** powered by `Provider` (`ChangeNotifier`), Firebase Authentication, and Cloud Firestore so UI widgets stay purely declarative while computed metrics (`doneVaccinesCount`, `nextUpcomingVaccine`, `weightDelta`, `heightDelta`) stay strictly synchronized.
+
+### Architecture Layers
+
+| Layer | Responsibility | Implementation |
+|-------|----------------|----------------|
+| **Models** | Immutable domain entities & Firestore serialization | `ChildProfile`, `VaccineDose`, `GrowthRecord`, `MilestoneItem`, `CaregiverMember` |
+| **Repositories** | Auth, Cloud Firestore & Cloudinary API access | `AuthRepository`, `BabyRepository`, `PhotoRepository` |
+| **State** | Single-source-of-truth reactive brain (`ChangeNotifier`) | `BabyState` (`context.watch<BabyState>()` / `context.read<BabyState>()`) |
+| **Screens** | Material 3 UI, charts & modal flows | `AuthGate`, `LoginScreen`, `HomeShell`, `DashboardScreen`, `ChildProfileScreen`, `VaccineScheduleScreen`, `GrowthTrackerScreen`, `MilestonesScreen`, `FamilySharingScreen` |
+| **Core** | Theme palette, Rwanda EPI & WHO standards, PDF export | `AppColors`, `AppTheme`, `RwandaEpiSchedule`, `WhoGrowthStandards`, `ClinicPdfGenerator` |
+
+### Data Flow
+
+```mermaid
+flowchart TB
+    User[Mother / Co-Parent] --> UI[Screens - Material 3 UI]
+    UI -->|watch / read| State[BabyState - ChangeNotifier]
+    State -->|updates| UI
+
+    subgraph RepoLayer [Repositories Layer]
+        AuthRepo[AuthRepository]
+        BabyRepo[BabyRepository]
+        PhotoRepo[PhotoRepository]
+    end
+
+    State --> RepoLayer
+
+    subgraph CloudLayer [Cloud & Local Persistence]
+        FBAuth[(Firebase Auth)]
+        Firestore[(Cloud Firestore + Rules)]
+        Cloudinary[(Cloudinary CDN)]
+        Prefs[(SharedPreferences Cache)]
+    end
+
+    AuthRepo --> FBAuth
+    BabyRepo --> Firestore
+    BabyRepo --> Prefs
+    PhotoRepo --> Cloudinary
 ```
 
-## Run It Yourself
+### Tech Stack
 
-1. **Clone the repository and install packages:**
-   ```bash
-   git clone https://github.com/nshh123/baby-growth-vaccines.git
-   cd baby_growth_vaccines
-   flutter pub get
-   ```
-2. **Configure backend services:**
-   - Place your Firebase `google-services.json` inside `android/app/` and deploy `firestore.rules`.
-   - Set your unsigned Cloudinary preset in `lib/repositories/photo_repository.dart`.
-3. **Run in debug mode or build the release APK:**
-   ```bash
-   flutter run
-   flutter build apk --release --split-per-abi
-   ```
+| Category | Tools |
+|----------|-------|
+| **Framework** | Flutter 3.x (Material 3) & Dart |
+| **State Management** | Provider (`provider`) |
+| **Authentication & Database** | Firebase Auth (`firebase_auth`), Cloud Firestore (`cloud_firestore`), `firestore.rules` |
+| **Offline Resilience** | `shared_preferences` JSON persistence + instant demo family seed |
+| **Charts & PDF Export** | `fl_chart`, `pdf`, `printing`, `intl` |
+| **Media & Typography** | `image_picker`, `http` (Cloudinary multipart upload), `google_fonts` |
+| **Design Prototype** | [Figma Mobile Prototype](https://www.figma.com/design/tejPGJ2CQIf2SaBf31xX0y) · [FigJam User Flow](https://www.figma.com/board/QlZ2xsOIZI4xsG9gx2mvzV) |
 
-## Author
+### Folder Structure
 
-- **Name:** Musoni Nshuti Sam
-- **Student ID:** 28857
+```text
+lib/
+├── main.dart                         # Firebase initialization & root MaterialApp
+├── core/
+│   ├── constants/
+│   │   ├── rwanda_epi_schedule.dart  # Official Birth–15m EPI vaccine definitions
+│   │   └── who_growth_standards.dart # WHO P3 / P50 / P97 weight & height curves
+│   ├── theme/
+│   │   ├── app_colors.dart           # Teal & medical semantic status palette
+│   │   └── app_theme.dart            # Material 3 ThemeData & typography
+│   └── utils/
+│       └── pdf_generator.dart        # Rwanda MoH Clinic Summary PDF builder
+├── models/
+│   ├── caregiver_member.dart
+│   ├── child_profile.dart
+│   ├── growth_record.dart
+│   ├── milestone_item.dart
+│   └── vaccine_dose.dart
+├── repositories/
+│   ├── auth_repository.dart          # Firebase Auth + co-parent demo login support
+│   ├── baby_repository.dart          # Firestore children/{childId} + subcollections
+│   └── photo_repository.dart         # Cloudinary HTTP multipart photo uploader
+├── state/
+│   └── baby_state.dart               # Single-source-of-truth ChangeNotifier brain
+└── screens/
+    ├── auth_gate.dart                # Reactive auth stream router
+    ├── login_screen.dart             # Sign In & Registration screen
+    ├── home_shell.dart               # 5-tab navigation shell & onboarding
+    ├── dashboard_screen.dart         # Hero child card, alerts & quick metrics
+    ├── child_profile_screen.dart     # Child demographics & photo upload form
+    ├── vaccine_schedule_screen.dart  # EPI schedule, filters & Mark Given flow
+    ├── growth_tracker_screen.dart    # Interactive WHO curves & checkup history
+    ├── milestones_screen.dart        # Developmental checklist & PDF export
+    └── family_sharing_screen.dart    # Share code & connected caregivers
+```
+
+---
+
+## 🔧 Run It Yourself
+
+### Prerequisites
+- Flutter SDK (`>= 3.0.0`, stable channel) & Android Studio / VS Code
+- A connected Android phone (`SM A055F` or similar) or Android Emulator
+
+### Setup & Run
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/nshh123/baby-growth-vaccines.git
+cd baby-growth-vaccines
+
+# 2. Install packages
+flutter pub get
+
+# 3. Verify static analysis & tests
+flutter analyze
+flutter test
+
+# 4. Run on a connected phone or emulator
+flutter run
+
+# 5. Build the release APK
+flutter build apk --release --split-per-abi
+```
+
+### Firebase & Cloudinary Setup
+1. Create a project in [Firebase Console](https://console.firebase.google.com), enable **Email/Password Authentication** and **Cloud Firestore**.
+2. Place your `google-services.json` in `android/app/` and deploy `firestore.rules`.
+3. Add your Cloudinary `cloudName` and unsigned `uploadPreset` in `lib/repositories/photo_repository.dart`.
+
+---
+
+## 👤 Author
+
+- **Full Name:** Musoni Nshuti Sam
+- **Student ID:** `28857`
+- **Course:** Mobile Programming — AUCA Innovation Center (Capstone Project 14)
 - **GitHub:** [@nshh123](https://github.com/nshh123)
+
+<div align="center">
+
+**"Every dose tracked on time, every milestone celebrated together."**
+
+</div>
