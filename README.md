@@ -158,34 +158,72 @@ BabyCare EPI uses a clean **4-layer reactive architecture** powered by `Provider
 | **Screens** | Material 3 UI, charts & modal flows | `AuthGate`, `LoginScreen`, `HomeShell`, `DashboardScreen`, `ChildProfileScreen`, `VaccineScheduleScreen`, `GrowthTrackerScreen`, `MilestonesScreen`, `FamilySharingScreen` |
 | **Core** | Theme palette, Rwanda EPI & WHO standards, PDF export | `AppColors`, `AppTheme`, `RwandaEpiSchedule`, `WhoGrowthStandards`, `ClinicPdfGenerator` |
 
-### Data Flow
+### 🔄 Data Flow
+
+<div align="center">
 
 ```mermaid
 flowchart TB
-    User[Mother / Co-Parent] --> UI[Screens - Material 3 UI]
-    UI -->|watch / read| State[BabyState - ChangeNotifier]
-    State -->|updates| UI
+    User["Mother / Co-Parent"] --> UI["Flutter UI Layer (Screens)"]
 
-    subgraph RepoLayer [Repositories Layer]
-        AuthRepo[AuthRepository]
-        BabyRepo[BabyRepository]
-        PhotoRepo[PhotoRepository]
+    UI -->|watches| P["Provider State Layer"]
+    P -->|notifies| UI
+
+    subgraph StateLayer ["State Management"]
+        direction TB
+        AG["AuthGate Stream"]
+        BS["BabyState (ChangeNotifier)"]
+        CG["Computed Getters (EPI / WHO / Deltas)"]
     end
 
-    State --> RepoLayer
+    P --> StateLayer
 
-    subgraph CloudLayer [Cloud & Local Persistence]
-        FBAuth[(Firebase Auth)]
-        Firestore[(Cloud Firestore + Rules)]
-        Cloudinary[(Cloudinary CDN)]
-        Prefs[(SharedPreferences Cache)]
+    subgraph RepoLayer ["Repositories Layer"]
+        direction TB
+        AR["AuthRepository"]
+        BR["BabyRepository"]
+        PR["PhotoRepository"]
     end
 
-    AuthRepo --> FBAuth
-    BabyRepo --> Firestore
-    BabyRepo --> Prefs
-    PhotoRepo --> Cloudinary
+    StateLayer --> RepoLayer
+
+    subgraph StorageLayer ["Cloud & Local Persistence"]
+        direction LR
+        FBA[("Firebase Auth")]
+        CFS[("Cloud Firestore + Rules")]
+        CLD[("Cloudinary CDN")]
+        SP[("SharedPreferences Cache")]
+    end
+
+    RepoLayer --> StorageLayer
+
+    subgraph CoreLayer ["Clinical Standards & Export"]
+        direction TB
+        EPI["Rwanda EPI Schedule"]
+        WHO["WHO Growth Curves"]
+        PDF["MoH Clinic PDF Generator"]
+    end
+
+    UI --> CoreLayer
+
+    classDef userStyle fill:#0F766E,stroke:#2DD4BF,stroke-width:3px,color:#fff
+    classDef uiStyle fill:#EA580C,stroke:#FDBA74,stroke-width:2px,color:#fff
+    classDef stateStyle fill:#2196F3,stroke:#64B5F6,stroke-width:2px,color:#fff
+    classDef repoStyle fill:#10B981,stroke:#6EE7B7,stroke-width:2px,color:#fff
+    classDef storageStyle fill:#8B5CF6,stroke:#C4B5FD,stroke-width:2px,color:#fff
+    classDef coreStyle fill:#F59E0B,stroke:#FDE68A,stroke-width:2px,color:#fff
+    classDef nodeStyle fill:#134E4A,stroke:#2DD4BF,stroke-width:1.5px,color:#fff
+
+    class User userStyle
+    class UI uiStyle
+    class P,StateLayer stateStyle
+    class RepoLayer repoStyle
+    class StorageLayer storageStyle
+    class CoreLayer coreStyle
+    class AG,BS,CG,AR,BR,PR,FBA,CFS,CLD,SP,EPI,WHO,PDF nodeStyle
 ```
+
+</div>
 
 ### Tech Stack
 
