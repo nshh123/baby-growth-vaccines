@@ -1,129 +1,56 @@
-# BabyCare EPI — Baby Growth & Vaccines (Rwanda Health & Wellbeing)
+# BabyCare EPI
 
-[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart)](https://dart.dev)
-[![Figma](https://img.shields.io/badge/Figma-Design_Prototype-F24E1E?logo=figma)](https://www.figma.com/design/tejPGJ2CQIf2SaBf31xX0y)
-[![License](https://img.shields.io/badge/License-Academic-green.svg)]()
+![BabyCare EPI](screenshots/home.png)
 
-> **Capstone Project 14: Baby Growth & Vaccines**  
-> Mobile Programming Course — Health & Wellbeing Track  
-> **Author / Student:** Sam Nshuti (`nshh123` / `nshutisam61@gmail.com`)  
-> **Figma Design Canvas:** [Baby Growth & Vaccines in Figma](https://www.figma.com/design/tejPGJ2CQIf2SaBf31xX0y)  
-> **FigJam User Flow & Architecture:** [FigJam Flow Diagram](https://www.figma.com/board/QlZ2xsOIZI4xsG9gx2mvzV)
+Track your baby's Rwandan EPI vaccine schedule, WHO percentile growth curves, and developmental milestones—shared live between co-parents on any phone you log in from.
 
----
+## Download
 
-## 1. Project Overview & Clinical Context
-
-In Rwanda, the **Ministry of Health Expanded Programme on Immunization (EPI)** establishes scheduled vaccinations from birth through 15 months to protect infants from preventable diseases including Tuberculosis, Polio, Pertussis, Rotavirus, Pneumonia, Measles, and Rubella. 
-
-**BabyCare EPI** provides parents and healthcare workers with a digital child health booklet that:
-1. **Computes vaccine schedules dynamically** based on the child's exact date of birth.
-2. **Flags upcoming and overdue doses** with color-coded status badges (`Done`, `Due Soon`, `Overdue`, `Pending`).
-3. **Plots growth measurements** (weight & height) against **WHO Growth Standard percentile curves** (P3, P50 Median, and P97).
-4. **Supports shared caregiver access** using unique family share codes (`BABY-9824`) and QR scanning so both parents stay synchronized.
-5. **Tracks developmental milestones** and exports an **official printable Clinic Health Summary PDF** for pediatric checkups.
-
----
-
-## 2. Core Features & Screen Architecture
-
-The mobile application faithfully implements the 8 screens designed and verified in Figma:
-
-| Screen | Description | Features Implemented |
-|---|---|---|
-| **01. Authentication** | Parent & Caregiver Login / Registration | Form validation, password visibility toggle, quick demo mode switch. |
-| **02. Child Profile** | Add / Edit Infant Demographics | Name, gender, DOB picker, birth weight/height, blood group, allergies, age calculator. |
-| **03. Dashboard** | Central Health Status & Quick Actions | Hero child card, upcoming vaccine alert banner, latest growth metrics, 5-tab navigation. |
-| **04. Vaccine Schedule** | Rwandan EPI Immunization Matrix | Filter chips (`All`, `Done`, `Due`, `Late`), age categorization, "Mark Given" modal, Custom vaccine adder. |
-| **05. Growth Tracker** | WHO Standard Growth Curves (`fl_chart`) | P3/P50/P97 curves vs actual logs, delta comparisons (+0.9 kg gain), checkup history, delete entries. |
-| **06. Co-Parent Sharing** | Shared Family Access & Sync | Unique family sync code, QR code display, caregiver permission management (Owner/Editor). |
-| **07. Milestones & Export** | Developmental Stages & Clinic PDF | Motor/cognitive checklist, progression bar, printable Ministry of Health PDF summary. |
-| **08. UI States & Feedback** | Resilient UX Components | Shimmer skeleton loading cards, offline/error retry cards, empty states with call-to-actions. |
-
----
-
-## 3. Technology Stack & Architecture
-
-- **Framework:** Flutter 3 with Material 3 theming.
-- **State Management:** `provider` (MultiProvider architecture):
-  - `AuthProvider`: Session management and caregiver credentials.
-  - `ChildProvider`: Active child profile selection, sibling management, and age derivation.
-  - `VaccineProvider`: Rwanda EPI matrix logic, dynamic status calculation, custom doses.
-  - `GrowthProvider`: Weight/height time-series logging and delta tracking.
-  - `MilestoneProvider`: Developmental milestones checklist and progress metrics.
-  - `CaregiverProvider`: Multi-user family sync codes and role permissions.
-- **Persistence:** Resilient `shared_preferences` storage with initial realistic seed data (`MockDataSeed`) so the app runs smoothly offline and during academic evaluation.
-- **Interactive Visualizations:** `fl_chart` with Bézier interpolation and multi-curve WHO standard overlays.
-- **Document Generation:** `pdf` and `printing` generating official Ministry of Health EPI clinic certificates.
-- **Typography & Theming:** `google_fonts` (Inter) with custom Rwandan health medical palette.
-
----
-
-## 4. Rwandan EPI Immunization Schedule Reference
-
-| Age Due | Vaccines Administered | Disease Target | Route |
-|---|---|---|---|
-| **At Birth** | BCG, OPV 0 | Tuberculosis, Polio | Intradermal / Oral drops |
-| **6 Weeks** | Pentavalent 1, Rotavirus 1, PCV 1, OPV 1 | DTP-HepB-Hib, Rotaviral Diarrhea, Pneumonia, Polio | IM / Oral |
-| **10 Weeks** | Pentavalent 2, Rotavirus 2, PCV 2 | DTP-HepB-Hib, Rotavirus, Pneumonia | IM / Oral |
-| **14 Weeks** | Pentavalent 3, PCV 3, IPV | DTP-HepB-Hib, Pneumonia, Polio | IM (Inactivated Polio) |
-| **9 Months** | Measles-Rubella 1, Yellow Fever | Measles, Rubella, Yellow Fever | Subcutaneous |
-| **15 Months** | Measles-Rubella 2 (MR 2 Booster) | Measles & Rubella Booster | Subcutaneous |
-
----
-
-## 5. Verification Screenshots
-
-*(Screenshots captured from Samsung Galaxy A05 / Android Emulator)*
-
-| 01. Authentication | 02. Child Profile | 03. Dashboard |
-|:---:|:---:|:---:|
-| ![Auth](screenshots/01_auth.png) | ![Profile](screenshots/02_profile.png) | ![Dashboard](screenshots/03_dashboard.png) |
-
-| 04. Vaccine Schedule | 05. WHO Growth Curves | 06. Co-Parent Sharing |
-|:---:|:---:|:---:|
-| ![Vaccines](screenshots/04_vaccines.png) | ![Growth](screenshots/05_growth.png) | ![Sharing](screenshots/06_sharing.png) |
-
-| 07. Milestones & PDF Export | 08. Printable Clinic PDF |
+| Direct Download Link | Scan to Download on Phone |
 |:---:|:---:|
-| ![Milestones](screenshots/07_milestones.png) | ![PDF Preview](screenshots/08_clinic_pdf.png) |
+| [📱 **Download Latest APK**](https://github.com/nshh123/baby-growth-vaccines/releases/latest)<br>*(for Android phones)* | <img src="screenshots/download_qr.png" width="160" alt="Scan QR code to download BabyCare EPI APK" /> |
 
----
+## Features
+- Create a caregiver account and log in with secure **Firebase Authentication**
+- Dynamic **Rwandan EPI vaccine schedule** (At Birth, 6w, 10w, 14w, 9m, 15m) computed from date of birth with `Done`, `Due Soon`, and `Overdue` status badges
+- Log checkup weight & height plotted live against **WHO Growth Standard curves** (`P3`, `P50 Median`, `P97`)
+- **Real-time Co-Parent Cloud Sync** via shared family code (`BABY-9824`) enforced by Cloud Firestore security rules
+- Attach baby profile photos from camera or gallery via **Cloudinary**
+- Track developmental milestones and export an official printable **Rwanda MoH Clinic Summary PDF**
 
-## 6. How to Run Locally
+## Screenshots
+| Login | Dashboard | EPI Vaccines |
+|:---:|:---:|:---:|
+| ![Login](screenshots/login.png) | ![Dashboard](screenshots/home.png) | ![Vaccines](screenshots/vaccines.png) |
 
-### Prerequisites
-- Flutter SDK (stable channel, >= 3.13)
-- Android Studio with Android SDK and NDK installed
-- Physical Android phone (e.g. Samsung Galaxy A05 `SM A055F`) with USB Debugging enabled, or an Android emulator.
+| WHO Growth Curves | Co-Parent Sync | Clinic Summary PDF |
+|:---:|:---:|:---:|
+| ![WHO Growth Curves](screenshots/growth.png) | ![Co-Parent Sync](screenshots/sharing.png) | ![Clinic Summary PDF](screenshots/clinic_pdf.png) |
 
-### Steps
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/nshh123/baby-growth-vaccines.git
-   cd "baby-growth-vaccines"
-   ```
+## Demo Video
+> 🎬 **[Watch the Full App Walkthrough & Live Co-Parent Sync Demo](screenshots/demo.mp4)** *(or YouTube Unlisted link once uploaded)*
 
-2. Install dependencies:
-   ```bash
-   flutter pub get
-   ```
+## How It's Built
+- **Flutter** with **Provider** for clean reactive state management
+- **Firebase Authentication** & **Cloud Firestore** for real-time multi-caregiver persistence (`firestore.rules`)
+- **Cloudinary** for baby profile photo hosting with HTTP multipart uploads
+- **fl_chart** & **pdf / printing** for interactive WHO growth curves and printable clinic certificates
+- **Clean 4-Layer Architecture**:
+  - `models/`: Immutable domain models (`ChildProfile`, `VaccineDose`, `GrowthRecord`, `MilestoneItem`, `CaregiverMember`)
+  - `repositories/`: Backend services (`AuthRepository`, `BabyRepository`, `PhotoRepository`)
+  - `state/`: Single source of truth state container (`BabyState`)
+  - `screens/`: Reactive Material 3 interfaces (`AuthGate`, `LoginScreen`, `HomeShell`, `DashboardScreen`, `ChildProfileScreen`, `VaccineScheduleScreen`, `GrowthTrackerScreen`, `MilestonesScreen`, `FamilySharingScreen`)
 
-3. Run code analysis & unit/widget tests:
-   ```bash
-   flutter analyze
-   flutter test
-   ```
+## Design Prototype
+- **Figma Mobile UI Screens:** [Baby Growth & Vaccines — Figma Design](https://www.figma.com/design/tejPGJ2CQIf2SaBf31xX0y)
+- **FigJam User Flow & Architecture:** [FigJam Architecture Board](https://www.figma.com/board/QlZ2xsOIZI4xsG9gx2mvzV)
 
-4. Launch the application on your device:
-   ```bash
-   flutter run
-   ```
+## Run It Yourself
+1. Clone the repository: `git clone https://github.com/nshh123/baby-growth-vaccines.git`
+2. Install dependencies: `flutter pub get`
+3. Connect your Firebase project (`android/app/google-services.json`) and deploy `firestore.rules`
+4. Configure your Cloudinary cloud name & unsigned upload preset in `lib/repositories/photo_repository.dart`
+5. Run the app: `flutter run`
 
----
-
-## 7. Division of Responsibilities & Git Progression
-- Scaffolding & Architecture: Flutter Material 3 modular structure.
-- Coding & Quality Standards: Avoided deprecated APIs (`Color.withValues(...)`), resilient fallback storage.
-- Git Commits: Multi-step clean commit progression reflecting iterative development.
+## Author
+**nshh123**: [GitHub Profile](https://github.com/nshh123)
