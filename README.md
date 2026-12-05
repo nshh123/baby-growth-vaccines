@@ -19,13 +19,13 @@ Track your baby's Rwandan EPI vaccine schedule, WHO percentile growth curves, an
 - Track developmental milestones and export an official printable **Rwanda MoH Clinic Summary PDF**
 
 ## Screenshots
-| Login | Dashboard | EPI Vaccines |
+| Login | EPI Vaccines | WHO Growth Curves |
 |:---:|:---:|:---:|
-| ![Login](screenshots/login.png) | ![Dashboard](screenshots/home.png) | ![Vaccines](screenshots/vaccines.png) |
+| ![Login](screenshots/login.png) | ![EPI Vaccines](screenshots/vaccines.png) | ![WHO Growth Curves](screenshots/growth.png) |
 
-| WHO Growth Curves | Co-Parent Sync | Clinic Summary PDF |
+| Milestones | Co-Parent Sync | Clinic Summary PDF |
 |:---:|:---:|:---:|
-| ![WHO Growth Curves](screenshots/growth.png) | ![Co-Parent Sync](screenshots/sharing.png) | ![Clinic Summary PDF](screenshots/clinic_pdf.png) |
+| ![Milestones](screenshots/milestones.png) | ![Co-Parent Sync](screenshots/sharing.png) | ![Clinic Summary PDF](screenshots/clinic_pdf.png) |
 
 ## Demo Video
 > 🎬 **[Watch the Full App Walkthrough & Live Co-Parent Sync Demo](screenshots/demo.mp4)** *(or YouTube Unlisted link once uploaded)*
