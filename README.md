@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="poster.png" alt="BabyCare EPI Poster" width="100%" />
-</p>
-
 # BabyCare EPI — Baby Growth & Vaccines Tracker
 
 A shared digital child health booklet built with Flutter for Rwandan parents and caregivers to track the national EPI vaccine schedule, WHO percentile growth curves, and developmental milestones live across devices.
@@ -18,9 +14,9 @@ A shared digital child health booklet built with Flutter for Rwandan parents and
 </p>
 
 <p align="center">
-  <a href="#-demo-video">Demo</a> ·
+  <a href="#-highlights">Highlights</a> ·
+  <a href="#-babycare-epi-video-demo">Demo</a> ·
   <a href="#-download-for-android">Download</a> ·
-  <a href="#-features">Features</a> ·
   <a href="#-screenshots">Screenshots</a> ·
   <a href="#-how-its-built">How It's Built</a> ·
   <a href="#-run-it-yourself">Run It Yourself</a> ·
@@ -29,13 +25,29 @@ A shared digital child health booklet built with Flutter for Rwandan parents and
 
 ---
 
+## 🚀 Highlights
+
+- **Firebase Authentication & Sessions**: Secure email/password Sign In and Registration with persistent caregiver sessions (`sam@gmail.com` & `keza@gmail.com` co-parent demo family included).
+- **Dynamic Rwandan EPI Schedule**: Automatically computes target dates from your child's birth date across **At Birth, 6 Weeks, 10 Weeks, 14 Weeks, 9 Months, and 15 Months** with live `Done`, `Due Soon`, `Overdue`, and `Pending` badges.
+- **Custom Doses & Clinic Logging**: Record clinic name, vaccine lot/batch number, administration date, and clinical notes—or add supplemental custom vaccines.
+- **WHO Percentile Growth Curves**: Interactive weight (`kg`) and height (`cm`) checkup charts plotted live against **WHO P3, P50 Median, and P97** reference curves (`fl_chart`), with delta gain metrics and undoable delete.
+- **Co-Parent Cloud Sync (`BABY-9824`)**: Link a second parent or pediatrician via unique family Share Code or invite dialog, secured by `firestore.rules`.
+- **Cloudinary Baby Photo Upload**: Attach and sync a baby profile photo from camera or gallery via HTTP multipart uploads.
+- **Developmental Milestones & Clinic Summary PDF**: Track age-grouped milestones (`2m`, `4m`, `6m`, `9m`) and export an official printable **Republic of Rwanda MoH EPI Clinic Summary PDF**.
+
+---
+
 <div align="center">
 
-## 🎬 Demo Video
+## 🎬 BabyCare EPI Video Demo
 
-[![Watch BabyCare EPI Demo Video](https://img.youtube.com/vi/8q0Rn7LsYMA/sddefault.jpg)](https://www.youtube.com/watch?v=8q0Rn7LsYMA)
+### 🌟 Experience Connected Child Health Tracking
 
-<br />
+<a href="https://www.youtube.com/watch?v=8q0Rn7LsYMA">
+  <img src="poster.png" alt="Watch BabyCare EPI Demo Video" width="100%" />
+</a>
+
+<br /><br />
 
 <a href="https://youtu.be/8q0Rn7LsYMA">
   <img src="https://img.shields.io/badge/▶%20Watch%20Demo%20on%20YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white&labelColor=CC0000" alt="Watch Demo on YouTube" />
@@ -72,18 +84,6 @@ A shared digital child health booklet built with Flutter for Rwandan parents and
 </table>
 
 </div>
-
----
-
-## ✨ Features
-
-- **Firebase Authentication & Sessions**: Secure email/password Sign In and Registration with persistent caregiver sessions (`sam@gmail.com` & `keza@gmail.com` co-parent demo family included).
-- **Dynamic Rwandan EPI Schedule**: Automatically computes target dates from your child's birth date across **At Birth, 6 Weeks, 10 Weeks, 14 Weeks, 9 Months, and 15 Months** with live `Done`, `Due Soon`, `Overdue`, and `Pending` badges.
-- **Custom Doses & Clinic Logging**: Record clinic name, vaccine lot/batch number, administration date, and clinical notes—or add supplemental custom vaccines.
-- **WHO Percentile Growth Curves**: Interactive weight (`kg`) and height (`cm`) checkup charts plotted live against **WHO P3, P50 Median, and P97** reference curves (`fl_chart`), with delta gain metrics and undoable delete.
-- **Co-Parent Cloud Sync (`BABY-9824`)**: Link a second parent or pediatrician via unique family Share Code or invite dialog, secured by `firestore.rules`.
-- **Cloudinary Baby Photo Upload**: Attach and sync a baby profile photo from camera or gallery via HTTP multipart uploads.
-- **Developmental Milestones & Clinic Summary PDF**: Track age-grouped milestones (`2m`, `4m`, `6m`, `9m`) and export an official printable **Republic of Rwanda MoH EPI Clinic Summary PDF**.
 
 ---
 
