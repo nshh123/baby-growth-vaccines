@@ -2,11 +2,100 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:provider/provider.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const BabyCareApp());
+}
+
+// ============================================================================
+// 0. BUILT-IN ZERO-DEPENDENCY PROVIDER (Works in DartPad Beta without pubspec)
+// ============================================================================
+
+class _InheritedChangeNotifier<T extends ChangeNotifier>
+    extends InheritedNotifier<T> {
+  const _InheritedChangeNotifier({
+    required T super.notifier,
+    required super.child,
+  });
+}
+
+class ChangeNotifierProvider<T extends ChangeNotifier> extends StatefulWidget {
+  const ChangeNotifierProvider({
+    super.key,
+    required T Function(BuildContext context) this.create,
+    required this.child,
+  })  : value = null,
+        _disposeOnUnmount = true;
+
+  const ChangeNotifierProvider.value({
+    super.key,
+    required T this.value,
+    required this.child,
+  })  : create = null,
+        _disposeOnUnmount = false;
+
+  final T Function(BuildContext context)? create;
+  final T? value;
+  final Widget child;
+  final bool _disposeOnUnmount;
+
+  @override
+  State<ChangeNotifierProvider<T>> createState() =>
+      _ChangeNotifierProviderState<T>();
+}
+
+class _ChangeNotifierProviderState<T extends ChangeNotifier>
+    extends State<ChangeNotifierProvider<T>> {
+  late T _notifier;
+
+  @override
+  void initState() {
+    super.initState();
+    _notifier = widget.value ?? widget.create!(context);
+  }
+
+  @override
+  void didUpdateWidget(covariant ChangeNotifierProvider<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!widget._disposeOnUnmount &&
+        widget.value != null &&
+        widget.value != _notifier) {
+      _notifier = widget.value!;
+    }
+  }
+
+  @override
+  void dispose() {
+    if (widget._disposeOnUnmount) {
+      _notifier.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return _InheritedChangeNotifier<T>(
+      notifier: _notifier,
+      child: widget.child,
+    );
+  }
+}
+
+extension ProviderContextExtension on BuildContext {
+  T watch<T extends ChangeNotifier>() {
+    final inherited =
+        dependOnInheritedWidgetOfExactType<_InheritedChangeNotifier<T>>();
+    assert(inherited != null, 'No ChangeNotifierProvider<$T> found in context');
+    return inherited!.notifier!;
+  }
+
+  T read<T extends ChangeNotifier>() {
+    final element =
+        getElementForInheritedWidgetOfExactType<_InheritedChangeNotifier<T>>();
+    assert(element != null, 'No ChangeNotifierProvider<$T> found in context');
+    return (element!.widget as _InheritedChangeNotifier<T>).notifier!;
+  }
 }
 
 // ============================================================================
@@ -4887,15 +4976,20 @@ class _PhoneDeviceFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: const Color(0xFF1E1E28),
-      alignment: Alignment.center,
-      padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Container(
-          width: 390,
-          height: 820,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final compact = constraints.maxWidth < 440;
+        return Container(
+          color: const Color(0xFF1E1E28),
+          alignment: Alignment.center,
+          padding: compact
+              ? const EdgeInsets.all(4)
+              : const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Container(
+              width: 390,
+              height: 820,
           decoration: BoxDecoration(
             color: Colors.black,
             borderRadius: BorderRadius.circular(48),
@@ -4990,6 +5084,8 @@ class _PhoneDeviceFrame extends StatelessWidget {
           ),
         ),
       ),
+    );
+      },
     );
   }
 }
