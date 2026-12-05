@@ -47,7 +47,7 @@ A shared digital child health booklet built with Flutter for Rwandan parents and
   <img src="poster.png" alt="Watch BabyCare EPI Demo Video" width="100%" />
 </a>
 
-<br />
+<br><br>
 
 <a href="https://youtu.be/8q0Rn7LsYMA">
   <img src="https://img.shields.io/badge/▶%20Watch%20Demo%20on%20YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white&labelColor=CC0000" alt="Watch Demo on YouTube" />
