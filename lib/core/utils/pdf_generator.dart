@@ -3,15 +3,16 @@ import 'package:intl/intl.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
-import '../../models/child_model.dart';
-import '../../models/vaccine_model.dart';
-import '../../models/measurement_model.dart';
+import '../../models/child_profile.dart';
+import '../../models/vaccine_dose.dart';
+import '../../models/growth_record.dart';
 
 class ClinicPdfGenerator {
   static Future<Uint8List> generateClinicSummaryPdf({
-    required ChildModel child,
-    required List<VaccineModel> vaccines,
-    required List<MeasurementModel> measurements,
+    required ChildProfile child,
+    required List<VaccineDose> vaccines,
+    required List<GrowthRecord> measurements,
+    required String caregiverName,
   }) async {
     final pdf = pw.Document();
     final dateFormat = DateFormat('dd MMM yyyy');
@@ -25,7 +26,6 @@ class ClinicPdfGenerator {
         margin: const pw.EdgeInsets.all(36),
         build: (pw.Context context) {
           return [
-            // Header
             pw.Row(
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               crossAxisAlignment: pw.CrossAxisAlignment.center,
@@ -52,12 +52,18 @@ class ClinicPdfGenerator {
                     ),
                     pw.Text(
                       'Official Pediatric Growth & Vaccine Summary Certificate',
-                      style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey600),
+                      style: const pw.TextStyle(
+                        fontSize: 9,
+                        color: PdfColors.grey600,
+                      ),
                     ),
                   ],
                 ),
                 pw.Container(
-                  padding: const pw.EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  padding: const pw.EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
                   decoration: pw.BoxDecoration(
                     color: PdfColors.teal50,
                     borderRadius: pw.BorderRadius.circular(6),
@@ -76,7 +82,10 @@ class ClinicPdfGenerator {
                       ),
                       pw.Text(
                         'Issued: ${dateFormat.format(DateTime.now())}',
-                        style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey700),
+                        style: const pw.TextStyle(
+                          fontSize: 8,
+                          color: PdfColors.grey700,
+                        ),
                       ),
                     ],
                   ),
@@ -85,8 +94,6 @@ class ClinicPdfGenerator {
             ),
             pw.Divider(thickness: 1.5, color: PdfColors.teal600),
             pw.SizedBox(height: 10),
-
-            // Child Demographics Card
             pw.Container(
               padding: const pw.EdgeInsets.all(12),
               decoration: pw.BoxDecoration(
@@ -99,77 +106,126 @@ class ClinicPdfGenerator {
                   pw.Column(
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
-                      pw.Text('Child Full Name: ${child.name}',
-                          style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold)),
+                      pw.Text(
+                        'Child Full Name: ${child.name}',
+                        style: pw.TextStyle(
+                          fontSize: 11,
+                          fontWeight: pw.FontWeight.bold,
+                        ),
+                      ),
                       pw.SizedBox(height: 3),
-                      pw.Text('Gender: ${child.gender}  |  Blood Group: ${child.bloodGroup}',
-                          style: const pw.TextStyle(fontSize: 9)),
+                      pw.Text(
+                        'Gender: ${child.gender}  |  Blood Group: ${child.bloodGroup}',
+                        style: const pw.TextStyle(fontSize: 9),
+                      ),
                       pw.SizedBox(height: 3),
-                      pw.Text('Date of Birth: ${dateFormat.format(child.dateOfBirth)} (${child.formattedAge})',
-                          style: const pw.TextStyle(fontSize: 9)),
+                      pw.Text(
+                        'Date of Birth: ${dateFormat.format(child.dateOfBirth)} (${child.formattedAge})',
+                        style: const pw.TextStyle(fontSize: 9),
+                      ),
                     ],
                   ),
                   pw.Column(
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
-                      pw.Text('Birth Weight: ${child.birthWeight} kg',
-                          style: const pw.TextStyle(fontSize: 9)),
+                      pw.Text(
+                        'Birth Weight: ${child.birthWeight} kg',
+                        style: const pw.TextStyle(fontSize: 9),
+                      ),
                       pw.SizedBox(height: 3),
-                      pw.Text('Birth Length: ${child.birthHeight} cm',
-                          style: const pw.TextStyle(fontSize: 9)),
+                      pw.Text(
+                        'Birth Length: ${child.birthHeight} cm',
+                        style: const pw.TextStyle(fontSize: 9),
+                      ),
                       pw.SizedBox(height: 3),
-                      pw.Text('Known Allergies: ${child.allergies}',
-                          style: pw.TextStyle(
-                            fontSize: 9,
-                            fontWeight: pw.FontWeight.bold,
-                            color: PdfColors.red800,
-                          )),
+                      pw.Text(
+                        'Known Allergies: ${child.allergies}',
+                        style: pw.TextStyle(
+                          fontSize: 9,
+                          fontWeight: pw.FontWeight.bold,
+                          color: PdfColors.red800,
+                        ),
+                      ),
                     ],
                   ),
                 ],
               ),
             ),
             pw.SizedBox(height: 16),
-
-            // Section 1: Completed Immunizations
             pw.Text(
               '1. Completed Immunizations (${givenVaccines.length} Doses Given)',
-              style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold, color: PdfColors.teal900),
+              style: pw.TextStyle(
+                fontSize: 12,
+                fontWeight: pw.FontWeight.bold,
+                color: PdfColors.teal900,
+              ),
             ),
             pw.SizedBox(height: 6),
             pw.TableHelper.fromTextArray(
-              headers: ['Vaccine', 'Target Disease', 'Age Dose', 'Date Administered', 'Clinic / Facility'],
-              headerStyle: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold, color: PdfColors.white),
+              headers: [
+                'Vaccine',
+                'Target Disease',
+                'Age Dose',
+                'Date Administered',
+                'Clinic / Facility',
+              ],
+              headerStyle: pw.TextStyle(
+                fontSize: 9,
+                fontWeight: pw.FontWeight.bold,
+                color: PdfColors.white,
+              ),
               headerDecoration: const pw.BoxDecoration(color: PdfColors.teal700),
-              rowDecoration: const pw.BoxDecoration(border: pw.Border(bottom: pw.BorderSide(color: PdfColors.grey300))),
               cellStyle: const pw.TextStyle(fontSize: 8),
-              cellPadding: const pw.EdgeInsets.symmetric(vertical: 4, horizontal: 6),
-              data: givenVaccines.map((v) => [
-                v.name,
-                v.diseaseTarget,
-                v.ageLabel,
-                v.dateAdministered != null ? dateFormat.format(v.dateAdministered!) : '-',
-                v.clinicName ?? 'Accredited EPI Center',
-              ]).toList(),
+              cellPadding: const pw.EdgeInsets.symmetric(
+                vertical: 4,
+                horizontal: 6,
+              ),
+              data: givenVaccines
+                  .map(
+                    (v) => [
+                      v.name,
+                      v.diseaseTarget,
+                      v.ageLabel,
+                      v.dateAdministered != null
+                          ? dateFormat.format(v.dateAdministered!)
+                          : '-',
+                      v.clinicName ?? 'Accredited EPI Center',
+                    ],
+                  )
+                  .toList(),
             ),
             pw.SizedBox(height: 16),
-
-            // Section 2: Upcoming / Pending Vaccines
             pw.Text(
               '2. Upcoming Scheduled Doses (${pendingVaccines.length} Remaining)',
-              style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold, color: PdfColors.teal900),
+              style: pw.TextStyle(
+                fontSize: 12,
+                fontWeight: pw.FontWeight.bold,
+                color: PdfColors.teal900,
+              ),
             ),
             pw.SizedBox(height: 6),
             pw.TableHelper.fromTextArray(
-              headers: ['Vaccine', 'Target Disease', 'Scheduled Age', 'Target Date', 'Status'],
-              headerStyle: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold, color: PdfColors.grey800),
+              headers: [
+                'Vaccine',
+                'Target Disease',
+                'Scheduled Age',
+                'Target Date',
+                'Status',
+              ],
+              headerStyle: pw.TextStyle(
+                fontSize: 9,
+                fontWeight: pw.FontWeight.bold,
+                color: PdfColors.grey800,
+              ),
               headerDecoration: const pw.BoxDecoration(color: PdfColors.grey200),
-              rowDecoration: const pw.BoxDecoration(border: pw.Border(bottom: pw.BorderSide(color: PdfColors.grey200))),
               cellStyle: const pw.TextStyle(fontSize: 8),
-              cellPadding: const pw.EdgeInsets.symmetric(vertical: 4, horizontal: 6),
+              cellPadding: const pw.EdgeInsets.symmetric(
+                vertical: 4,
+                horizontal: 6,
+              ),
               data: pendingVaccines.take(6).map((v) {
-                final target = v.calculateTargetDate(child.dateOfBirth);
-                final status = v.computeStatus(child.dateOfBirth);
+                final target = v.targetDate(child.dateOfBirth);
+                final status = v.statusFor(child.dateOfBirth);
                 return [
                   v.name,
                   v.diseaseTarget,
@@ -180,51 +236,84 @@ class ClinicPdfGenerator {
               }).toList(),
             ),
             pw.SizedBox(height: 16),
-
-            // Section 3: Growth Checkup Logs
             pw.Text(
               '3. Growth Monitoring History (Weight & Height)',
-              style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold, color: PdfColors.teal900),
+              style: pw.TextStyle(
+                fontSize: 12,
+                fontWeight: pw.FontWeight.bold,
+                color: PdfColors.teal900,
+              ),
             ),
             pw.SizedBox(height: 6),
             pw.TableHelper.fromTextArray(
-              headers: ['Visit Date', 'Weight (kg)', 'Height (cm)', 'Head Circ. (cm)', 'Pediatrician / Parent Notes'],
-              headerStyle: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold, color: PdfColors.white),
+              headers: [
+                'Visit Date',
+                'Weight (kg)',
+                'Height (cm)',
+                'Head Circ. (cm)',
+                'Pediatrician / Parent Notes',
+              ],
+              headerStyle: pw.TextStyle(
+                fontSize: 9,
+                fontWeight: pw.FontWeight.bold,
+                color: PdfColors.white,
+              ),
               headerDecoration: const pw.BoxDecoration(color: PdfColors.teal700),
-              rowDecoration: const pw.BoxDecoration(border: pw.Border(bottom: pw.BorderSide(color: PdfColors.grey300))),
               cellStyle: const pw.TextStyle(fontSize: 8),
-              cellPadding: const pw.EdgeInsets.symmetric(vertical: 4, horizontal: 6),
-              data: measurements.map((m) => [
-                dateFormat.format(m.date),
-                '${m.weight.toStringAsFixed(2)} kg',
-                '${m.height.toStringAsFixed(1)} cm',
-                m.headCircumference != null ? '${m.headCircumference!.toStringAsFixed(1)} cm' : '-',
-                m.notes ?? 'Routine evaluation',
-              ]).toList(),
+              cellPadding: const pw.EdgeInsets.symmetric(
+                vertical: 4,
+                horizontal: 6,
+              ),
+              data: measurements
+                  .map(
+                    (m) => [
+                      dateFormat.format(m.date),
+                      '${m.weight.toStringAsFixed(2)} kg',
+                      '${m.height.toStringAsFixed(1)} cm',
+                      m.headCircumference != null
+                          ? '${m.headCircumference!.toStringAsFixed(1)} cm'
+                          : '-',
+                      m.notes ?? 'Routine evaluation',
+                    ],
+                  )
+                  .toList(),
             ),
-
             pw.SizedBox(height: 24),
-            // Footer Stamp
             pw.Row(
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               children: [
                 pw.Column(
                   crossAxisAlignment: pw.CrossAxisAlignment.start,
                   children: [
-                    pw.Text('Caregiver: Sam Nshuti (Mother)', style: const pw.TextStyle(fontSize: 8)),
-                    pw.Text('Verified Mobile App Record - BabyCare EPI Rwanda',
-                        style: const pw.TextStyle(fontSize: 7, color: PdfColors.grey600)),
+                    pw.Text(
+                      'Caregiver: $caregiverName',
+                      style: const pw.TextStyle(fontSize: 8),
+                    ),
+                    pw.Text(
+                      'Verified Cloud Firestore Record - BabyCare EPI Rwanda',
+                      style: const pw.TextStyle(
+                        fontSize: 7,
+                        color: PdfColors.grey600,
+                      ),
+                    ),
                   ],
                 ),
                 pw.Column(
                   crossAxisAlignment: pw.CrossAxisAlignment.end,
                   children: [
-                    pw.Text('Official Clinic Stamp & Signature',
-                        style: pw.TextStyle(fontSize: 8, fontWeight: pw.FontWeight.bold)),
+                    pw.Text(
+                      'Official Clinic Stamp & Signature',
+                      style: pw.TextStyle(
+                        fontSize: 8,
+                        fontWeight: pw.FontWeight.bold,
+                      ),
+                    ),
                     pw.SizedBox(height: 25),
                     pw.Container(
                       width: 140,
-                      decoration: const pw.BoxDecoration(border: pw.Border(bottom: pw.BorderSide())),
+                      decoration: const pw.BoxDecoration(
+                        border: pw.Border(bottom: pw.BorderSide()),
+                      ),
                     ),
                   ],
                 ),
@@ -239,14 +328,16 @@ class ClinicPdfGenerator {
   }
 
   static Future<void> printOrShareSummary({
-    required ChildModel child,
-    required List<VaccineModel> vaccines,
-    required List<MeasurementModel> measurements,
+    required ChildProfile child,
+    required List<VaccineDose> vaccines,
+    required List<GrowthRecord> measurements,
+    required String caregiverName,
   }) async {
     final pdfBytes = await generateClinicSummaryPdf(
       child: child,
       vaccines: vaccines,
       measurements: measurements,
+      caregiverName: caregiverName,
     );
     await Printing.layoutPdf(
       onLayout: (PdfPageFormat format) async => pdfBytes,

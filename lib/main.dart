@@ -1,17 +1,32 @@
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'core/theme/app_theme.dart';
-import 'providers/auth_provider.dart';
-import 'providers/child_provider.dart';
-import 'providers/vaccine_provider.dart';
-import 'providers/growth_provider.dart';
-import 'providers/milestone_provider.dart';
-import 'providers/caregiver_provider.dart';
-import 'screens/auth/auth_screen.dart';
-import 'screens/dashboard/main_navigation_screen.dart';
+// ============================================================================
+// BabyCare EPI — 4-Layer Architecture Overview
+// Layer         | Responsibility                | Project Files
+// ----------------------------------------------------------------------------
+// models/       | Immutable domain models       | ChildProfile, VaccineDose, GrowthRecord, MilestoneItem, CaregiverMember
+// repositories/ | Firebase Auth, Firestore, CDN | AuthRepository, BabyRepository, PhotoRepository
+// state/        | Reactive Provider Brain       | BabyState (ChangeNotifier)
+// screens/      | Material 3 Mobile UI          | AuthGate, LoginScreen, HomeShell, DashboardScreen, VaccineScheduleScreen, GrowthTrackerScreen, MilestonesScreen, FamilySharingScreen
+// ============================================================================
 
-void main() async {
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/material.dart';
+
+import 'core/theme/app_theme.dart';
+import 'repositories/auth_repository.dart';
+import 'screens/auth_gate.dart';
+
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  bool firebaseReady = false;
+  try {
+    await Firebase.initializeApp();
+    firebaseReady = true;
+  } catch (_) {
+    firebaseReady = false;
+  }
+
+  await AuthRepository.instance.initialize(firebaseAvailable: firebaseReady);
   runApp(const BabyGrowthVaccinesApp());
 }
 
@@ -20,69 +35,11 @@ class BabyGrowthVaccinesApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => AuthProvider()),
-        ChangeNotifierProvider(create: (_) => ChildProvider()),
-        ChangeNotifierProvider(create: (_) => VaccineProvider()),
-        ChangeNotifierProvider(create: (_) => GrowthProvider()),
-        ChangeNotifierProvider(create: (_) => MilestoneProvider()),
-        ChangeNotifierProvider(create: (_) => CaregiverProvider()),
-      ],
-      child: const _AppRoot(),
-    );
-  }
-}
-
-class _AppRoot extends StatefulWidget {
-  const _AppRoot();
-
-  @override
-  State<_AppRoot> createState() => _AppRootState();
-}
-
-class _AppRootState extends State<_AppRoot> {
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _loadInitialData();
-    });
-  }
-
-  void _loadInitialData() async {
-    final auth = context.read<AuthProvider>();
-    await auth.init();
-
-    if (!mounted) return;
-    final childProvider = context.read<ChildProvider>();
-    await childProvider.init();
-
-    if (!mounted) return;
-    final activeChild = childProvider.activeChild;
-    if (activeChild != null) {
-      context.read<VaccineProvider>().loadVaccines(activeChild.id);
-      context.read<GrowthProvider>().loadMeasurements(activeChild.id);
-      context.read<MilestoneProvider>().loadMilestones(activeChild.id);
-      context.read<CaregiverProvider>().loadCaregivers(activeChild.id);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final auth = context.watch<AuthProvider>();
-
     return MaterialApp(
-      title: 'BabyCare - Growth & Vaccines',
+      title: 'BabyCare EPI',
       theme: AppTheme.lightTheme,
       debugShowCheckedModeBanner: false,
-      home: auth.isAuthenticated
-          ? const MainNavigationScreen()
-          : AuthScreen(
-              onAuthenticated: () {
-                _loadInitialData();
-              },
-            ),
+      home: const AuthGate(),
     );
   }
 }
