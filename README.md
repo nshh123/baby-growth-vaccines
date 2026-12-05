@@ -93,6 +93,6 @@ lib/
 
 ## Author
 
-- **Name:** Nshuti Sam
-- **Student ID:** *(Add your AUCA Student ID here)*
+- **Name:** Musoni Nshuti Sam
+- **Student ID:** 28857
 - **GitHub:** [@nshh123](https://github.com/nshh123)
